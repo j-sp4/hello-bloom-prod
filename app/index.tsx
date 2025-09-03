@@ -1,15 +1,22 @@
-import { Text, View, StyleSheet } from "react-native";
+import { Text, View, StyleSheet, TouchableOpacity } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { router } from "expo-router";
 
 export default function Index() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.content}>
-        <View style={styles.textContainer}>
-          <Text style={styles.greeting}>👋</Text>
-          <Text style={styles.heading}>Hello, World!</Text>
-          <Text style={styles.subheading}>Welcome to your new app</Text>
-        </View>
+        <Text style={styles.emoji}>👋</Text>
+        <Text style={styles.heading}>Hello World!</Text>
+        <Text style={styles.subheading}>Welcome to your new app</Text>
+        
+        <TouchableOpacity 
+          style={styles.button} 
+          onPress={() => router.push("/about")}
+          activeOpacity={0.7}
+        >
+          <Text style={styles.buttonText}>Learn More →</Text>
+        </TouchableOpacity>
       </View>
     </SafeAreaView>
   );
@@ -24,28 +31,43 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    paddingHorizontal: 32,
-  },
-  textContainer: {
-    alignItems: "center",
+    padding: 32,
     gap: 16,
   },
-  greeting: {
+  emoji: {
     fontSize: 64,
-    marginBottom: 8,
+    marginBottom: 16,
   },
   heading: {
     fontSize: 32,
-    fontWeight: "700",
+    fontWeight: "bold",
     textAlign: "center",
-    color: "#1A1A1A",
-    letterSpacing: -0.5,
+    color: "#181818",
   },
   subheading: {
     fontSize: 18,
-    fontWeight: "400",
     textAlign: "center",
-    color: "#6B7280",
-    lineHeight: 24,
+    color: "#4D4D4D",
+    marginBottom: 32,
+  },
+  button: {
+    backgroundColor: "#007AFF",
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+    borderRadius: 12,
+    shadowColor: "#007AFF",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  buttonText: {
+    color: "white",
+    fontSize: 16,
+    fontWeight: "600",
+    textAlign: "center",
   },
 });
