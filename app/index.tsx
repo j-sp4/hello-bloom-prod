@@ -1,38 +1,51 @@
-import { Text, View, StyleSheet, Image } from "react-native";
+import { Text, View, StyleSheet } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Index() {
   return (
-    <View style={styles.container}>
-      <Image source={require("../assets/images/adaptive-icon.png")} style={styles.image} />
-      <Text style={styles.heading}>Your app starts here</Text>
-      <Text style={styles.text}>In just a moment, you’ll see your app begin to take shape.</Text>
-    </View>
+    <SafeAreaView style={styles.container}>
+      <View style={styles.content}>
+        <View style={styles.textContainer}>
+          <Text style={styles.greeting}>👋</Text>
+          <Text style={styles.heading}>Hello, World!</Text>
+          <Text style={styles.subheading}>Welcome to your new app</Text>
+        </View>
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: "#FAFAFA",
+  },
+  content: {
+    flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    gap: 8,
-    padding: 32,
+    paddingHorizontal: 32,
+  },
+  textContainer: {
+    alignItems: "center",
+    gap: 16,
+  },
+  greeting: {
+    fontSize: 64,
+    marginBottom: 8,
   },
   heading: {
-    fontSize: 24,
-    fontWeight: "bold",
+    fontSize: 32,
+    fontWeight: "700",
     textAlign: "center",
-    color: "#181818", // equivalent to text-blue-400
+    color: "#1A1A1A",
+    letterSpacing: -0.5,
   },
-  text: {
+  subheading: {
     fontSize: 18,
-    fontWeight: "medium",
+    fontWeight: "400",
     textAlign: "center",
-    color: "#4D4D4D",
-  },
-  image: {
-    width: 80,
-    height: 80,
-    marginBottom: 16,
+    color: "#6B7280",
+    lineHeight: 24,
   },
 });
